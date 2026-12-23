@@ -1,0 +1,68 @@
+[
+  {
+    "id": "per-001",
+    "name": "沈岚",
+    "employeeNo": "DF-2018-001",
+    "role": "commander",
+    "team": "低空反制指挥组",
+    "phone": "138-0000-1001",
+    "status": "on_duty",
+    "certification": "低空防务指挥员",
+    "updatedAt": "2026-12-23 09:00"
+  },
+  {
+    "id": "per-002",
+    "name": "顾川",
+    "employeeNo": "DF-2021-016",
+    "role": "operator",
+    "team": "侦测处置一组",
+    "phone": "138-0000-1016",
+    "status": "on_duty",
+    "certification": "反无人驾驶航空器操作员",
+    "updatedAt": "2026-12-23 09:00"
+  },
+  {
+    "id": "per-003",
+    "name": "林夏",
+    "employeeNo": "DF-2022-024",
+    "role": "analyst",
+    "team": "情报研判组",
+    "phone": "138-0000-1024",
+    "status": "on_duty",
+    "certification": "频谱分析员",
+    "updatedAt": "2026-12-23 09:00"
+  },
+  {
+    "id": "per-004",
+    "name": "周屹",
+    "employeeNo": "DF-2020-009",
+    "role": "maintainer",
+    "team": "装备保障组",
+    "phone": "138-0000-1009",
+    "status": "off_duty",
+    "certification": "雷达与光电设备维修工",
+    "updatedAt": "2026-12-23 09:00"
+  },
+  {
+    "id": "per-005",
+    "name": "许澄",
+    "employeeNo": "DF-2023-031",
+    "role": "operator",
+    "team": "侦测处置二组",
+    "phone": "138-0000-1031",
+    "status": "on_duty",
+    "certification": "反无人驾驶航空器操作员",
+    "updatedAt": "2026-12-23 09:00"
+  },
+  {
+    "id": "per-006",
+    "name": "唐岳",
+    "employeeNo": "DF-2019-006",
+    "role": "commander",
+    "team": "低空反制指挥组",
+    "phone": "138-0000-1006",
+    "status": "off_duty",
+    "certification": "低空防务指挥员",
+    "updatedAt": "2026-12-23 09:00"
+  }
+]

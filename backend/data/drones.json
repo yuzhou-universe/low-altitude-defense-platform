@@ -1,0 +1,150 @@
+[
+  {
+    "id": "uav-3101",
+    "name": "申报巡检机 01",
+    "model": "Matrice 350 RTK",
+    "serial": "UAS-SH-24017",
+    "category": "reported",
+    "status": "flying",
+    "altitude": 126,
+    "speed": 8.4,
+    "lng": 121.4684,
+    "lat": 31.2358,
+    "operator": "华东电网巡检中心",
+    "note": "东区变电站例行热成像巡检，已报备。",
+    "track": [
+      {
+        "lat": 31.2314,
+        "lng": 121.4651
+      },
+      {
+        "lat": 31.2332,
+        "lng": 121.4667
+      },
+      {
+        "lat": 31.2358,
+        "lng": 121.4684
+      }
+    ],
+    "updatedAt": "2026-12-23 09:26"
+  },
+  {
+    "id": "uav-3102",
+    "name": "申报测绘机 02",
+    "model": "Mavic 3E",
+    "serial": "UAS-SH-24032",
+    "category": "reported",
+    "status": "flying",
+    "altitude": 98,
+    "speed": 6.2,
+    "lng": 121.4799,
+    "lat": 31.2252,
+    "operator": "市测绘院应急分队",
+    "note": "滨江岸线正射影像补飞。",
+    "track": [
+      {
+        "lat": 31.2202,
+        "lng": 121.4755
+      },
+      {
+        "lat": 31.2227,
+        "lng": 121.4773
+      },
+      {
+        "lat": 31.2252,
+        "lng": 121.4799
+      }
+    ],
+    "updatedAt": "2026-12-23 09:26"
+  },
+  {
+    "id": "uav-4107",
+    "name": "黑飞目标 A-17",
+    "model": "Unknown / 2.4GHz 图传",
+    "serial": "未识别",
+    "category": "blacklist",
+    "status": "flying",
+    "altitude": 218,
+    "speed": 16.4,
+    "lng": 121.4916,
+    "lat": 31.2343,
+    "operator": "未知",
+    "note": "未报备目标，持续接近核心警示区。",
+    "track": [
+      {
+        "lat": 31.2275,
+        "lng": 121.4841
+      },
+      {
+        "lat": 31.2311,
+        "lng": 121.4882
+      },
+      {
+        "lat": 31.2343,
+        "lng": 121.4916
+      }
+    ],
+    "updatedAt": "2026-12-23 09:26"
+  },
+  {
+    "id": "uav-4112",
+    "name": "历史黑名单 B-03",
+    "model": "Autel EVO II",
+    "serial": "BLK-2026-003",
+    "category": "blacklist",
+    "status": "unknown",
+    "altitude": 0,
+    "speed": 0,
+    "lng": 121.4578,
+    "lat": 31.2386,
+    "operator": "重点布控对象",
+    "note": "曾进入禁飞区，设备特征已加入黑名单。",
+    "track": [],
+    "updatedAt": "2026-12-23 08:54"
+  },
+  {
+    "id": "uav-2208",
+    "name": "公安巡逻机 08",
+    "model": "Matrice 30T",
+    "serial": "GAS-310-00008",
+    "category": "whitelist",
+    "status": "flying",
+    "altitude": 142,
+    "speed": 10.1,
+    "lng": 121.4621,
+    "lat": 31.2246,
+    "operator": "属地公安巡特警",
+    "note": "重点区域常态巡逻，白名单自动放行。",
+    "track": [
+      {
+        "lat": 31.2218,
+        "lng": 121.4587
+      },
+      {
+        "lat": 31.2231,
+        "lng": 121.4604
+      },
+      {
+        "lat": 31.2246,
+        "lng": 121.4621
+      }
+    ],
+    "updatedAt": "2026-12-23 09:26"
+  },
+  {
+    "id": "uav-2215",
+    "name": "应急保障机 15",
+    "model": "Matrice 350 RTK",
+    "serial": "GAS-310-00015",
+    "category": "whitelist",
+    "status": "idle",
+    "altitude": 0,
+    "speed": 0,
+    "lng": 121.4848,
+    "lat": 31.2144,
+    "operator": "区应急管理局",
+    "note": "待命保障任务。",
+    "track": [],
+    "updatedAt": "2026-12-23 09:20"
+  }
+]

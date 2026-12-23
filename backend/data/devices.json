@@ -1,0 +1,93 @@
+[
+  {
+    "id": "dev-det-01",
+    "name": "核心区频谱侦测站 01",
+    "type": "detection",
+    "model": "RF-Detect 600",
+    "status": "online",
+    "lng": 121.4668,
+    "lat": 31.2333,
+    "address": "人民广场东侧楼顶",
+    "rangeKm": 8,
+    "lastSeen": "2026-12-23 09:26",
+    "updatedAt": "2026-12-23 09:26"
+  },
+  {
+    "id": "dev-strike-01",
+    "name": "滨江定向反制终端 01",
+    "type": "strike",
+    "model": "Jammer-X3",
+    "status": "online",
+    "lng": 121.4826,
+    "lat": 31.2265,
+    "address": "滨江指挥塔",
+    "rangeKm": 3,
+    "lastSeen": "2026-12-23 09:25",
+    "updatedAt": "2026-12-23 09:25"
+  },
+  {
+    "id": "dev-int-01",
+    "name": "东区侦打一体车 01",
+    "type": "integrated",
+    "model": "Hunter-I",
+    "status": "standby",
+    "lng": 121.4934,
+    "lat": 31.2312,
+    "address": "东区备勤点",
+    "rangeKm": 6,
+    "lastSeen": "2026-12-23 09:24",
+    "updatedAt": "2026-12-23 09:24"
+  },
+  {
+    "id": "dev-radar-01",
+    "name": "低空相控阵雷达 01",
+    "type": "radar",
+    "model": "LA-R950",
+    "status": "online",
+    "lng": 121.4567,
+    "lat": 31.2291,
+    "address": "西区指挥中心楼顶",
+    "rangeKm": 15,
+    "lastSeen": "2026-12-23 09:26",
+    "updatedAt": "2026-12-23 09:26"
+  },
+  {
+    "id": "dev-eo-01",
+    "name": "高点光电跟踪 01",
+    "type": "electro_optical",
+    "model": "EO-Track 40",
+    "status": "online",
+    "lng": 121.4711,
+    "lat": 31.2261,
+    "address": "城市运行中心塔楼",
+    "rangeKm": 5,
+    "lastSeen": "2026-12-23 09:26",
+    "updatedAt": "2026-12-23 09:26"
+  },
+  {
+    "id": "dev-eo-02",
+    "name": "岸边光电复核点 02",
+    "type": "electro_optical",
+    "model": "EO-Track 40",
+    "status": "maintenance",
+    "lng": 121.4898,
+    "lat": 31.2192,
+    "address": "南岸监控塔",
+    "rangeKm": 5,
+    "lastSeen": "2026-12-23 08:40",
+    "updatedAt": "2026-12-23 08:40"
+  },
+  {
+    "id": "dev-radar-02",
+    "name": "机动补盲雷达 02",
+    "type": "radar",
+    "model": "LA-R350",
+    "status": "offline",
+    "lng": 121.4748,
+    "lat": 31.2398,
+    "address": "北区机动备勤库",
+    "rangeKm": 10,
+    "lastSeen": "2026-12-23 08:12",
+    "updatedAt": "2026-12-23 08:12"
+  }
+]
