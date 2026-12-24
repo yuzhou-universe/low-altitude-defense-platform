@@ -14,6 +14,7 @@ from .schemas import (
     ChangePasswordRequest,
     DevicePayload,
     DronePayload,
+    EventResolvePayload,
     LoginRequest,
     PersonnelPayload,
     SettingsPayload,
@@ -417,6 +418,37 @@ def delete_personnel(
     _: Annotated[dict[str, Any], Depends(require_auth)],
 ) -> dict[str, str]:
     return delete_collection_item("personnel", item_id)
+
+
+@app.get("/api/events")
+def list_events(
+    _: Annotated[dict[str, Any], Depends(require_auth)],
+    level: str | None = None,
+    resolved: bool | None = None,
+) -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = read_json("events", [])
+    if level:
+        items = [item for item in items if item.get("level") == level]
+    if resolved is not None:
+        items = [item for item in items if bool(item.get("resolved")) == resolved]
+    return items
+
+
+@app.patch("/api/events/{event_id}")
+def update_event(
+    event_id: str,
+    payload: EventResolvePayload,
+    _: Annotated[dict[str, Any], Depends(require_auth)],
+) -> dict[str, Any]:
+    return update_collection("events", event_id, {"resolved": payload.resolved})
+
+
+@app.get("/api/analytics")
+def analytics_overview(
+    _: Annotated[dict[str, Any], Depends(require_auth)],
+) -> dict[str, Any]:
+    trend = read_json("analytics", {}).get("trend", {})
+    return {"serverTime": now_text(), "trend": trend}
 
 
 @app.get("/api/settings")

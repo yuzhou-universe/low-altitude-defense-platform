@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { useStore } from 'vuex'
 import {
   Camera,
@@ -15,6 +15,7 @@ import {
   Zap,
 } from 'lucide-vue-next'
 import ModalDialog from '@/components/ModalDialog.vue'
+import AppPagination from '@/components/AppPagination.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import type { DevicePayload, DeviceRecord, DeviceType } from '@/types'
 import type { RootState } from '@/store'
@@ -82,6 +83,25 @@ const filteredDevices = computed(() => {
     return matchesType && matchesKeyword
   })
 })
+
+const page = ref(1)
+const pageSize = 8
+
+const pagedDevices = computed(() =>
+  filteredDevices.value.slice((page.value - 1) * pageSize, page.value * pageSize),
+)
+
+watch([activeType, query], () => {
+  page.value = 1
+})
+
+watch(
+  () => filteredDevices.value.length,
+  (total) => {
+    const maxPage = Math.max(1, Math.ceil(total / pageSize))
+    if (page.value > maxPage) page.value = maxPage
+  },
+)
 
 const showFlash = (message: string) => {
   flashMessage.value = message
@@ -232,7 +252,7 @@ const remove = async (device: DeviceRecord) => {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="device in filteredDevices" :key="device.id">
+            <tr v-for="device in pagedDevices" :key="device.id">
               <td>
                 <div class="entity-cell">
                   <span class="device-icon" :class="`device-icon-${device.type}`">
@@ -289,6 +309,14 @@ const remove = async (device: DeviceRecord) => {
         <strong>没有匹配的设备</strong>
         <span>请切换设备类型或调整搜索条件。</span>
       </div>
+
+      <AppPagination
+        v-if="filteredDevices.length"
+        :total="filteredDevices.length"
+        :page="page"
+        :page-size="pageSize"
+        @update:page="page = $event"
+      />
     </section>
 
     <ModalDialog

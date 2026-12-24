@@ -1,9 +1,11 @@
 import { createStore } from 'vuex'
 import {
+  analyticsApi,
   authApi,
   dashboardApi,
   deviceApi,
   droneApi,
+  eventApi,
   personnelApi,
   settingsApi,
   zoneApi,
@@ -88,6 +90,7 @@ function recomputeStats(state: RootState): void {
     zones: state.zones.length,
     personnel: state.personnel.length,
     personnelOnDuty: state.personnel.filter((item) => item.status === 'on_duty').length,
+    pendingEvents: state.events.filter((item) => !item.resolved).length,
   }
 }
 
@@ -174,6 +177,12 @@ const store = createStore<RootState>({
     },
     REMOVE_PERSONNEL(state, id: string) {
       state.personnel = state.personnel.filter((item) => item.id !== id)
+      recomputeStats(state)
+    },
+    UPSERT_EVENT(state, event: PlatformEvent) {
+      const index = state.events.findIndex((item) => item.id === event.id)
+      if (index >= 0) state.events.splice(index, 1, event)
+      else state.events.unshift(event)
       recomputeStats(state)
     },
     SET_POSITION(state, position: CurrentPosition) {
@@ -269,6 +278,14 @@ const store = createStore<RootState>({
     async removePersonnel({ commit }, id: string) {
       await personnelApi.remove(id)
       commit('REMOVE_PERSONNEL', id)
+    },
+    async resolveEvent({ commit }, payload: { id: string; resolved: boolean }) {
+      const event = await eventApi.update(payload.id, payload.resolved)
+      commit('UPSERT_EVENT', event)
+      return event
+    },
+    async loadAnalytics() {
+      return analyticsApi.get()
     },
     locateUser({ commit }): Promise<CurrentPosition> {
       return new Promise((resolve, reject) => {
