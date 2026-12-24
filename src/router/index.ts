@@ -51,6 +51,12 @@ const router = createRouter({
           meta: { title: '人员管理', subtitle: '值班人员与资质档案' },
         },
         {
+          path: 'reports',
+          name: 'reports',
+          component: () => import('@/views/ReportsView.vue'),
+          meta: { title: '统计报表', subtitle: '无人机 / 设备 / 事件 / 人员多维统计' },
+        },
+        {
           path: 'settings',
           name: 'settings',
           component: () => import('@/views/SettingsView.vue'),

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  BarChart3,
   LayoutDashboard,
   Map,
   Plane,
@@ -32,6 +33,7 @@ const navigation = [
   { name: 'devices', label: '设备管理', icon: RadioTower },
   { name: 'zones', label: '警示区管理', icon: Map },
   { name: 'personnel', label: '人员管理', icon: UsersRound },
+  { name: 'reports', label: '统计报表', icon: BarChart3 },
   { name: 'settings', label: '设置管理', icon: Settings2 },
 ]
 </script>

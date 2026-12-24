@@ -123,11 +123,95 @@ textarea:focus-visible {
 }
 
 .surface {
+  position: relative;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   backdrop-filter: blur(12px);
+
+  // 科技感切角装饰（政府大屏风格）
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--accent);
+    opacity: 0.7;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  &::before {
+    top: -2px;
+    left: -2px;
+    border-right: none;
+    border-bottom: none;
+  }
+  &::after {
+    bottom: -2px;
+    right: -2px;
+    border-left: none;
+    border-top: none;
+  }
+
+  &:hover::before,
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+// 科技感扫描线动效（用于大屏面板）
+.surface-scan {
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(var(--accent-rgb), 0.08),
+      transparent
+    );
+    animation: scanline 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes scanline {
+  0% {
+    left: -60%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+// 数字闪烁动效（大屏统计数字）
+.glow-number {
+  text-shadow:
+    0 0 10px rgba(var(--accent-rgb), 0.6),
+    0 0 20px rgba(var(--accent-rgb), 0.3);
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    text-shadow:
+      0 0 10px rgba(var(--accent-rgb), 0.6),
+      0 0 20px rgba(var(--accent-rgb), 0.3);
+  }
+  50% {
+    text-shadow:
+      0 0 14px rgba(var(--accent-rgb), 0.9),
+      0 0 28px rgba(var(--accent-rgb), 0.5);
+  }
 }
 
 .section-head {

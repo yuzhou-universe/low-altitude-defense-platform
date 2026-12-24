@@ -434,3 +434,44 @@ def update_settings(
     settings = {**payload.model_dump(), "updatedAt": now_text()}
     write_json("settings", settings)
     return settings
+
+
+# ---------- 实时态势模拟接口 ----------
+# 每次调用对在飞无人机的坐标/速度做小幅随机漂移，模拟真实飞行轨迹。
+
+def _drift(value: float, delta: float, min_v: float, max_v: float) -> float:
+    """在 value 基础上随机偏移 ±delta，并限制在 [min_v, max_v] 范围内。"""
+    new_value = value + random.uniform(-delta, delta)
+    return round(max(min_v, min(max_v, new_value)), 6)
+
+
+@app.get("/api/realtime/tick")
+def realtime_tick(
+    _: Annotated[dict[str, Any], Depends(require_auth)],
+) -> dict[str, Any]:
+    """返回一帧实时态势快照：无人机位置/速度漂移 + 设备在线状态抖动。"""
+    drones = read_json("drones", [])
+    devices = read_json("devices", [])
+
+    flying = [d for d in drones if d.get("status") == "flying"]
+    for drone in flying:
+        drone["lat"] = _drift(drone.get("lat", 31.23), 0.0008, 31.15, 31.35)
+        drone["lng"] = _drift(drone.get("lng", 121.47), 0.0012, 121.35, 121.60)
+        drone["altitude"] = round(_drift(drone.get("altitude", 100), 8, 20, 500), 1)
+        drone["speed"] = round(_drift(drone.get("speed", 8), 1.5, 1, 25), 1)
+
+    # 设备在线状态小幅抖动（90% 概率保持原状态）
+    for device in devices:
+        if random.random() < 0.92:
+            continue
+        device["status"] = "offline" if device.get("status") == "online" else "online"
+
+    write_json("drones", drones)
+    write_json("devices", devices)
+
+    return {
+        "serverTime": now_text(),
+        "flyingCount": len(flying),
+        "drones": flying,
+        "devicesOnline": sum(1 for d in devices if d.get("status") == "online"),
+    }

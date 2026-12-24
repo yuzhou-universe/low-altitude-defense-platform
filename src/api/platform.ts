@@ -38,6 +38,16 @@ export const dashboardApi = {
   get: () => request<DashboardResponse>('/dashboard'),
 }
 
+export const realtimeApi = {
+  tick: () =>
+    request<{
+      serverTime: string
+      flyingCount: number
+      drones: DroneRecord[]
+      devicesOnline: number
+    }>('/realtime/tick'),
+}
+
 export const droneApi = {
   create: (payload: DronePayload) =>
     request<DroneRecord>('/drones', { method: 'POST', body: JSON.stringify(payload) }),

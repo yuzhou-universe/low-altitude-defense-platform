@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import { useStore } from 'vuex'
 import {
   Activity,
@@ -14,6 +14,7 @@ import {
 } from 'lucide-vue-next'
 import RealMap from '@/components/RealMap.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
+import { realtimeApi } from '@/api/platform'
 import type { LatLngPoint } from '@/types'
 import type { RootState } from '@/store'
 import {
@@ -126,8 +127,29 @@ const locate = async () => {
   }
 }
 
+let realtimeTimer: number | null = null
+
+// 每 5 秒拉一次实时态势，让无人机在地图上"动起来"
+async function startRealtimeSync() {
+  const tick = async () => {
+    try {
+      const data = await realtimeApi.tick()
+      store.commit('APPLY_REALTIME_DRONES', data.drones)
+    } catch {
+      // 网络波动时静默跳过，下一帧再试
+    }
+  }
+  await tick()
+  realtimeTimer = window.setInterval(tick, 5000)
+}
+
 onMounted(() => {
   store.dispatch('locateUser').catch(() => undefined)
+  startRealtimeSync()
+})
+
+onBeforeUnmount(() => {
+  if (realtimeTimer) window.clearInterval(realtimeTimer)
 })
 </script>
 
@@ -159,22 +181,22 @@ onMounted(() => {
           <div>
             <span class="stat-icon green"><Plane :size="17" /></span>
             <p>已报备在飞</p>
-            <strong>{{ store.state.stats.reportedFlying }}<small> 架</small></strong>
+            <strong class="glow-number">{{ store.state.stats.reportedFlying }}<small> 架</small></strong>
           </div>
           <div>
             <span class="stat-icon red"><ShieldAlert :size="17" /></span>
             <p>黑飞目标</p>
-            <strong>{{ store.state.stats.blacklistFlying }}<small> 架</small></strong>
+            <strong class="glow-number">{{ store.state.stats.blacklistFlying }}<small> 架</small></strong>
           </div>
           <div>
             <span class="stat-icon blue"><RadioTower :size="17" /></span>
             <p>在线设备</p>
-            <strong>{{ store.state.stats.devicesOnline }}<small> / {{ store.state.stats.devices }}</small></strong>
+            <strong class="glow-number">{{ store.state.stats.devicesOnline }}<small> / {{ store.state.stats.devices }}</small></strong>
           </div>
           <div>
             <span class="stat-icon amber"><UsersRound :size="17" /></span>
             <p>在岗人员</p>
-            <strong>{{ store.state.stats.personnelOnDuty }}<small> 人</small></strong>
+            <strong class="glow-number">{{ store.state.stats.personnelOnDuty }}<small> 人</small></strong>
           </div>
         </div>
 

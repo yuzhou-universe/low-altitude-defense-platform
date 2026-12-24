@@ -188,6 +188,16 @@ const store = createStore<RootState>({
       state.locating = false
       state.locationError = message
     },
+    // 用实时接口返回的在飞无人机列表，按 id 合并更新坐标/速度/高度
+    APPLY_REALTIME_DRONES(state, drones: DroneRecord[]) {
+      for (const fresh of drones) {
+        const index = state.drones.findIndex((item) => item.id === fresh.id)
+        if (index >= 0) {
+          state.drones.splice(index, 1, { ...state.drones[index], ...fresh })
+        }
+      }
+      recomputeStats(state)
+    },
   },
   actions: {
     async login({ commit }, payload: Parameters<typeof authApi.login>[0]) {
