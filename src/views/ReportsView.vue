@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useStore } from 'vuex'
 import {
   Plane,
@@ -9,10 +9,130 @@ import {
   UsersRound,
   Activity,
 } from 'lucide-vue-next'
+import type { EChartsOption } from 'echarts'
+import ChartPanel from '@/components/ChartPanel.vue'
+import { analyticsApi } from '@/api/platform'
 import type { RootState } from '@/store'
+import type { TrendSeries } from '@/types'
 import { deviceTypeMeta, droneCategoryMeta, eventLevelMeta } from '@/utils/labels'
 
 const store = useStore<RootState>()
+
+const trend = ref<TrendSeries | null>(null)
+const trendLoading = ref(true)
+const trendError = ref('')
+
+const accentColor = computed(() => store.state.settings.accent)
+
+// 24 小时侦测与告警趋势（数据来自本地 analytics.json）
+const trendOption = computed<EChartsOption>(() => {
+  const accent = accentColor.value
+  return {
+    grid: { left: 38, right: 18, top: 34, bottom: 26 },
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: '#0a202e',
+      borderColor: 'rgba(120, 190, 207, 0.34)',
+      textStyle: { color: '#e8f8fb', fontSize: 11 },
+    },
+    legend: {
+      right: 6,
+      top: 0,
+      itemWidth: 10,
+      itemHeight: 5,
+      textStyle: { color: '#7294a1', fontSize: 10 },
+    },
+    xAxis: {
+      type: 'category',
+      boundaryGap: false,
+      data: trend.value?.times ?? [],
+      axisLine: { lineStyle: { color: 'rgba(120, 190, 207, 0.25)' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#7294a1', fontSize: 10 },
+    },
+    yAxis: {
+      type: 'value',
+      minInterval: 1,
+      splitLine: { lineStyle: { color: 'rgba(120, 190, 207, 0.12)' } },
+      axisLabel: { color: '#7294a1', fontSize: 10 },
+    },
+    series: [
+      {
+        name: '侦测架次',
+        type: 'line',
+        smooth: true,
+        showSymbol: false,
+        data: trend.value?.detections ?? [],
+        lineStyle: { width: 2, color: accent },
+        itemStyle: { color: accent },
+        areaStyle: {
+          color: {
+            type: 'linear',
+            x: 0,
+            y: 0,
+            x2: 0,
+            y2: 1,
+            colorStops: [
+              { offset: 0, color: `${accent}44` },
+              { offset: 1, color: `${accent}00` },
+            ],
+          },
+        },
+      },
+      {
+        name: '告警数量',
+        type: 'line',
+        smooth: true,
+        showSymbol: false,
+        data: trend.value?.alerts ?? [],
+        lineStyle: { width: 1.5, color: '#f0b35a' },
+        itemStyle: { color: '#f0b35a' },
+      },
+    ],
+  }
+})
+
+// 无人机目标构成环形图
+const droneCompositionOption = computed<EChartsOption>(() => ({
+  tooltip: {
+    trigger: 'item',
+    backgroundColor: '#0a202e',
+    borderColor: 'rgba(120, 190, 207, 0.34)',
+    textStyle: { color: '#e8f8fb', fontSize: 11 },
+    formatter: '{b}：{c} 架（{d}%）',
+  },
+  legend: {
+    bottom: 4,
+    itemWidth: 8,
+    itemHeight: 8,
+    textStyle: { color: '#7294a1', fontSize: 10 },
+  },
+  series: [
+    {
+      type: 'pie',
+      radius: ['50%', '70%'],
+      center: ['50%', '44%'],
+      label: { show: false },
+      itemStyle: { borderColor: 'transparent', borderWidth: 2 },
+      data: droneStats.value.map((item, index) => ({
+        name: item.label,
+        value: item.count,
+        itemStyle: { color: [accentColor.value, '#ff6464', '#58a6ff'][index] ?? '#58b7d4' },
+      })),
+    },
+  ],
+}))
+
+onMounted(async () => {
+  try {
+    const data = await analyticsApi.get()
+    trend.value = data.trend
+  } catch (error) {
+    trendError.value = error instanceof Error ? error.message : '趋势数据加载失败'
+  } finally {
+    trendLoading.value = false
+  }
+})
 
 // 无人机分类统计
 const droneStats = computed(() => {
@@ -96,6 +216,30 @@ const maxDeviceCount = computed(() => Math.max(1, ...deviceStats.value.map((d) =
           <strong class="glow-number">{{ card.value }}</strong>
         </div>
       </div>
+    </section>
+
+    <section class="chart-grid">
+      <article class="surface chart-card">
+        <div class="section-head">
+          <div>
+            <h3>24 小时侦测与告警趋势</h3>
+            <p>{{ trendError || (trendLoading ? '正在加载趋势数据…' : '按三小时聚合的侦测架次与告警数量') }}</p>
+          </div>
+          <Activity :size="18" />
+        </div>
+        <ChartPanel :option="trendOption" height="248px" />
+      </article>
+
+      <article class="surface chart-card">
+        <div class="section-head">
+          <div>
+            <h3>无人机目标构成</h3>
+            <p>报备 / 黑名单 / 白名单占比</p>
+          </div>
+          <Plane :size="18" />
+        </div>
+        <ChartPanel :option="droneCompositionOption" height="248px" />
+      </article>
     </section>
 
     <div class="report-grid">
@@ -259,6 +403,17 @@ const maxDeviceCount = computed(() => Math.max(1, ...deviceStats.value.map((d) =
   gap: 14px;
 }
 
+.chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.chart-card {
+  overflow: hidden;
+}
+
 .report-panel {
   min-height: 220px;
 }
@@ -361,6 +516,7 @@ const maxDeviceCount = computed(() => Math.max(1, ...deviceStats.value.map((d) =
   .overview-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .chart-grid,
   .report-grid {
     grid-template-columns: 1fr;
   }

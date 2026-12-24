@@ -6,6 +6,9 @@
 
 - 登录界面：账号、密码、后端生成的图片验证码和登录态路由守卫。
 - 首页态势大屏：高德真实地图、浏览器真实定位、无人机轨迹、设备点位、电子围栏、实时事件和目标详情。
+- 告警事件管理：独立事件中心，按等级与处置状态筛选，支持事件详情查看和一键处置 / 撤销闭环。
+- 统计报表可视化：基于 ECharts 的 24 小时侦测与告警趋势折线图、无人机目标构成环形图。
+- 列表分页：无人机、设备、人员和事件列表均支持分页浏览，筛选变更自动回到第一页。
 - 无人机管理：已报备在飞、黑名单、白名单分类，支持搜索和增删改。
 - 设备管理：侦测、打击、侦打一体、雷达、光电五类设备，支持增删改。
 - 警示区管理：在真实地图上逐点绘制电子围栏，至少 3 个顶点后保存为多边形区域。
@@ -18,7 +21,7 @@
 
 ## 技术栈
 
-前端：Vue 3.5、Vue Router 4、Vuex 4、TypeScript 5、Less 4、Vite 6、Leaflet、lucide-vue-next。
+前端：Vue 3.5、Vue Router 4、Vuex 4、TypeScript 5、Less 4、Vite 6、Leaflet、ECharts、lucide-vue-next。
 
 后端：Python 3.12、FastAPI、Uvicorn、Pydantic、本地 JSON 文件。
 
@@ -82,7 +85,8 @@ npm run api          # 启动 FastAPI 本地数据服务
 | `backend/data/devices.json` | 五类反制设备 |
 | `backend/data/zones.json` | 警示区电子围栏 |
 | `backend/data/personnel.json` | 人员档案 |
-| `backend/data/events.json` | 首页实时事件 |
+| `backend/data/events.json` | 首页实时事件与告警事件处置状态 |
+| `backend/data/analytics.json` | 24 小时侦测与告警趋势统计 |
 
 ## 目录结构
 
@@ -103,7 +107,7 @@ src/
 ├─ styles/           深色航空风格设计变量与全局 Less
 ├─ types/            TypeScript 类型
 ├─ utils/            主题应用与中文标签映射
-└─ views/            登录、态势大屏及五个管理模块
+└─ views/            登录、态势大屏、告警事件及管理模块
 ```
 
 ## 地图与定位说明

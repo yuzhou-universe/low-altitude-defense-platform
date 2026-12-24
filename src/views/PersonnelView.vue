@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { useStore } from 'vuex'
 import {
   BadgeCheck,
@@ -12,6 +12,7 @@ import {
   UsersRound,
 } from 'lucide-vue-next'
 import ModalDialog from '@/components/ModalDialog.vue'
+import AppPagination from '@/components/AppPagination.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import type { PersonnelPayload, PersonnelRecord, PersonnelStatus } from '@/types'
 import type { RootState } from '@/store'
@@ -66,6 +67,25 @@ const filteredPersonnel = computed(() => {
     return matchesStatus && matchesKeyword
   })
 })
+
+const page = ref(1)
+const pageSize = 8
+
+const pagedPersonnel = computed(() =>
+  filteredPersonnel.value.slice((page.value - 1) * pageSize, page.value * pageSize),
+)
+
+watch([activeFilter, query], () => {
+  page.value = 1
+})
+
+watch(
+  () => filteredPersonnel.value.length,
+  (total) => {
+    const maxPage = Math.max(1, Math.ceil(total / pageSize))
+    if (page.value > maxPage) page.value = maxPage
+  },
+)
 
 const roleCount = (role: PersonnelRecord['role']) =>
   store.state.personnel.filter((item) => item.role === role).length
@@ -225,7 +245,7 @@ const remove = async (person: PersonnelRecord) => {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="person in filteredPersonnel" :key="person.id">
+            <tr v-for="person in pagedPersonnel" :key="person.id">
               <td>
                 <div class="person-cell">
                   <span class="person-avatar">{{ person.name.slice(0, 1) }}</span>
@@ -276,6 +296,14 @@ const remove = async (person: PersonnelRecord) => {
         <strong>没有匹配的人员</strong>
         <span>请调整在岗状态或搜索条件。</span>
       </div>
+
+      <AppPagination
+        v-if="filteredPersonnel.length"
+        :total="filteredPersonnel.length"
+        :page="page"
+        :page-size="pageSize"
+        @update:page="page = $event"
+      />
     </section>
 
     <ModalDialog

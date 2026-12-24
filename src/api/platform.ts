@@ -1,5 +1,6 @@
 import { request } from './http'
 import type {
+  AnalyticsResponse,
   CaptchaResponse,
   DashboardResponse,
   DevicePayload,
@@ -9,6 +10,7 @@ import type {
   LoginResponse,
   PersonnelPayload,
   PersonnelRecord,
+  PlatformEvent,
   PlatformSettings,
   WarningZone,
   ZonePayload,
@@ -77,6 +79,18 @@ export const personnelApi = {
     request<PersonnelRecord>(`/personnel/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
   remove: (id: string) =>
     request<{ message: string }>(`/personnel/${id}`, { method: 'DELETE' }),
+}
+
+export const eventApi = {
+  update: (id: string, resolved: boolean) =>
+    request<PlatformEvent>(`/events/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ resolved }),
+    }),
+}
+
+export const analyticsApi = {
+  get: () => request<AnalyticsResponse>('/analytics'),
 }
 
 export const settingsApi = {

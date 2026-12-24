@@ -11,6 +11,7 @@
     "api": "backend\\.venv\\Scripts\\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload"
   },
   "dependencies": {
+    "echarts": "^6.0.0",
     "leaflet": "^1.9.4",
     "lucide-vue-next": "^0.468.0",
     "vue": "^3.5.13",

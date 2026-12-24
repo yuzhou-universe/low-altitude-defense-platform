@@ -233,7 +233,10 @@ onBeforeUnmount(() => {
             <h3>实时事件</h3>
             <p>{{ store.state.stats.pendingEvents }} 条未处置</p>
           </div>
-          <Activity :size="16" class="head-icon" />
+          <RouterLink class="text-link" :to="{ name: 'events' }">
+            <Activity :size="14" />
+            全部事件
+          </RouterLink>
         </header>
         <div class="event-list">
           <button

@@ -8,7 +8,8 @@
     "source": "频谱侦测 + 光电跟踪",
     "lng": 121.4916,
     "lat": 31.2343,
-    "resolved": false
+    "resolved": false,
+    "updatedAt": "2026-12-24 10:06"
   },
   {
     "id": "evt-002",
@@ -41,6 +42,50 @@
     "source": "设备健康监测",
     "lng": 121.4898,
     "lat": 31.2192,
+    "resolved": true
+  },
+  {
+    "id": "evt-005",
+    "time": "08:26:53",
+    "level": "critical",
+    "title": "未报备目标闯入滨江警示区",
+    "detail": "目标未响应身份识别请求，已联动光电设备持续跟踪。",
+    "source": "频谱侦测 + 规则引擎",
+    "lng": 121.4831,
+    "lat": 31.2287,
+    "resolved": false
+  },
+  {
+    "id": "evt-006",
+    "time": "08:12:36",
+    "level": "info",
+    "title": "临时飞行计划审核通过",
+    "detail": "测绘任务 03 的飞行计划已通过审核并同步至规则引擎。",
+    "source": "飞行计划审核",
+    "lng": 121.4708,
+    "lat": 31.2302,
+    "resolved": true
+  },
+  {
+    "id": "evt-007",
+    "time": "07:58:19",
+    "level": "warning",
+    "title": "目标航高超出报备上限",
+    "detail": "报备测绘机 02 实时航高超过计划高度约 25 米，已推送提醒。",
+    "source": "低空相控阵雷达 01",
+    "lng": 121.4756,
+    "lat": 31.2338,
+    "resolved": false
+  },
+  {
+    "id": "evt-008",
+    "time": "07:31:05",
+    "level": "info",
+    "title": "白名单目标飞行结束",
+    "detail": "公安巡逻机 08 已按计划降落，任务链路正常关闭。",
+    "source": "平台规则引擎",
+    "lng": 121.4588,
+    "lat": 31.2229,
     "resolved": true
   }
 ]

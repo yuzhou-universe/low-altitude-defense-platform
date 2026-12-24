@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { useStore } from 'vuex'
 import {
   CheckCircle2,
@@ -12,6 +12,7 @@ import {
   Trash2,
 } from 'lucide-vue-next'
 import ModalDialog from '@/components/ModalDialog.vue'
+import AppPagination from '@/components/AppPagination.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import type { DroneCategory, DronePayload, DroneRecord } from '@/types'
 import type { RootState } from '@/store'
@@ -72,6 +73,25 @@ const filteredDrones = computed(() => {
     return matchesCategory && matchesKeyword
   })
 })
+
+const page = ref(1)
+const pageSize = 8
+
+const pagedDrones = computed(() =>
+  filteredDrones.value.slice((page.value - 1) * pageSize, page.value * pageSize),
+)
+
+watch([activeCategory, query], () => {
+  page.value = 1
+})
+
+watch(
+  () => filteredDrones.value.length,
+  (total) => {
+    const maxPage = Math.max(1, Math.ceil(total / pageSize))
+    if (page.value > maxPage) page.value = maxPage
+  },
+)
 
 const showFlash = (message: string) => {
   flashMessage.value = message
@@ -226,7 +246,7 @@ const remove = async (drone: DroneRecord) => {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="drone in filteredDrones" :key="drone.id">
+            <tr v-for="drone in pagedDrones" :key="drone.id">
               <td>
                 <div class="entity-cell">
                   <span class="entity-icon" :class="`icon-${drone.category}`"><Plane :size="16" /></span>
@@ -278,6 +298,14 @@ const remove = async (drone: DroneRecord) => {
         <strong>没有匹配的无人机记录</strong>
         <span>请调整分类筛选或搜索关键词。</span>
       </div>
+
+      <AppPagination
+        v-if="filteredDrones.length"
+        :total="filteredDrones.length"
+        :page="page"
+        :page-size="pageSize"
+        @update:page="page = $event"
+      />
     </section>
 
     <ModalDialog

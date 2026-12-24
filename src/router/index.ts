@@ -45,6 +45,12 @@ const router = createRouter({
           meta: { title: '警示区管理', subtitle: '地图电子围栏绘制与保存' },
         },
         {
+          path: 'events',
+          name: 'events',
+          component: () => import('@/views/EventsView.vue'),
+          meta: { title: '告警事件', subtitle: '低空安全事件处置与闭环' },
+        },
+        {
           path: 'personnel',
           name: 'personnel',
           component: () => import('@/views/PersonnelView.vue'),

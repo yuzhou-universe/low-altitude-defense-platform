@@ -139,6 +139,17 @@ export interface DashboardResponse {
   settings: PlatformSettings
 }
 
+export interface TrendSeries {
+  times: string[]
+  detections: number[]
+  alerts: number[]
+}
+
+export interface AnalyticsResponse {
+  serverTime: string
+  trend: TrendSeries
+}
+
 export interface CaptchaResponse {
   captcha_id: string
   image: string

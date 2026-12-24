@@ -81,6 +81,10 @@ class PersonnelPayload(BaseModel):
         return value
 
 
+class EventResolvePayload(BaseModel):
+    resolved: bool
+
+
 class SettingsPayload(BaseModel):
     platformName: str = Field(min_length=2, max_length=30)
     theme: Literal["aviation", "government", "amber"]
